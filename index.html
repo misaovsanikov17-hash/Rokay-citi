@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /nicks/{nick} {
+      allow read: if true;
+      allow create, delete: if request.auth != null
+        && request.auth.uid == resource.data.uid;
+      allow update: if false;
+    }
+  }
+}
